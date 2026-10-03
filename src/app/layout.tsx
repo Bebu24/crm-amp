@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CRM | Solicitudes de asesoría",
+  title: "CRM-AMP | Solicitudes de asesoría",
   robots: { index: false, follow: false },
 };
 

@@ -66,7 +66,8 @@ export default function Home() {
     <main className="mx-auto max-w-[1400px] px-4 py-8 md:px-8 md:py-12">
       <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Solicitudes de Asesoría</h1>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-gray-500">CRM-AMP</p>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight">Solicitudes de Asesoría</h1>
           <p className="mt-1 text-[15px] text-gray-500">{leads ? `${leads.length} en total` : "Cargando…"}</p>
         </div>
         <div className="flex gap-2">

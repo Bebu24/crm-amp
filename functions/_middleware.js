@@ -15,7 +15,7 @@ function denied() {
   return new Response("Acceso restringido", {
     status: 401,
     headers: {
-      "WWW-Authenticate": 'Basic realm="CRM", charset="UTF-8"',
+      "WWW-Authenticate": 'Basic realm="CRM-AMP", charset="UTF-8"',
       "X-Robots-Tag": "noindex, nofollow",
     },
   });
