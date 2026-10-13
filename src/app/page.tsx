@@ -11,6 +11,7 @@ type Lead = {
   correo: string;
   telefono: string;
   empresa: string;
+  requerimiento: string;
 };
 
 const SITIOS = ["Grupo Punto Castillo", "Grupo MyNetics", "Aristelecom"];
@@ -24,6 +25,22 @@ const fecha = new Intl.DateTimeFormat("es-MX", {
 function formatDate(value: string) {
   const date = new Date(`${value.replace(" ", "T")}Z`);
   return Number.isNaN(date.getTime()) ? value : fecha.format(date);
+}
+
+function Requerimiento({ texto }: { texto: string }) {
+  const [abierto, setAbierto] = useState(false);
+  if (!texto) return <span className="text-gray-400">—</span>;
+  const largo = texto.length > 140 || texto.includes("\n");
+  return (
+    <div>
+      <p className={`whitespace-pre-line break-words ${abierto ? "" : "line-clamp-3"}`}>{texto}</p>
+      {largo && (
+        <button type="button" onClick={() => setAbierto((valor) => !valor)} className="mt-1 text-[13px] font-medium text-blue-700 hover:underline">
+          {abierto ? "Ver menos" : "Ver todo"}
+        </button>
+      )}
+    </div>
+  );
 }
 
 export default function Home() {
@@ -55,7 +72,10 @@ export default function Home() {
     return (leads ?? []).filter((lead) => {
       if (sitio && lead.sitio !== sitio) return false;
       if (!texto) return true;
-      return [lead.nombre, lead.apellido, lead.correo, lead.telefono, lead.empresa].join(" ").toLowerCase().includes(texto);
+      return [lead.nombre, lead.apellido, lead.correo, lead.telefono, lead.empresa, lead.requerimiento ?? ""]
+        .join(" ")
+        .toLowerCase()
+        .includes(texto);
     });
   }, [leads, sitio, busqueda]);
 
@@ -107,7 +127,7 @@ export default function Home() {
             type="search"
             value={busqueda}
             onChange={(event) => setBusqueda(event.target.value)}
-            placeholder="Buscar por nombre, correo, teléfono o empresa"
+            placeholder="Buscar en las solicitudes"
             className="w-full rounded-lg bg-white px-4 py-2.5 text-[15px] outline-none ring-1 ring-gray-300 focus:ring-2 focus:ring-gray-900"
           />
         </label>
@@ -121,10 +141,10 @@ export default function Home() {
         ) : visibles.length === 0 ? (
           <p className="p-8 text-[15px] text-gray-500">{leads.length === 0 ? "Todavía no hay solicitudes." : "Ninguna solicitud coincide con el filtro."}</p>
         ) : (
-          <table className="w-full min-w-[900px] text-left text-[14px]">
+          <table className="w-full min-w-[1180px] text-left text-[14px]">
             <thead className="border-b border-gray-200 bg-gray-50 text-[13px] uppercase tracking-wide text-gray-500">
               <tr>
-                {["Fecha", "Sitio", "Nombre", "Correo", "Teléfono", "Empresa"].map((titulo) => (
+                {["Fecha", "Sitio", "Nombre", "Correo", "Teléfono", "Empresa", "Requerimiento"].map((titulo) => (
                   <th key={titulo} scope="col" className="px-4 py-3 font-medium">
                     {titulo}
                   </th>
@@ -150,6 +170,9 @@ export default function Home() {
                     </a>
                   </td>
                   <td className="px-4 py-3">{lead.empresa}</td>
+                  <td className="w-[34%] min-w-[260px] px-4 py-3 text-gray-700">
+                    <Requerimiento texto={lead.requerimiento ?? ""} />
+                  </td>
                 </tr>
               ))}
             </tbody>

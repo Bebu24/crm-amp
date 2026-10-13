@@ -9,6 +9,7 @@ const COLUMNAS = [
   ["correo", "Correo"],
   ["telefono", "Teléfono"],
   ["empresa", "Empresa"],
+  ["requerimiento", "Requerimiento"],
 ];
 const fecha = new Intl.DateTimeFormat("es-MX", {
   timeZone: "America/Mexico_City",
@@ -33,7 +34,7 @@ export async function onRequestGet({ request, env }) {
   const sitio = url.searchParams.get("sitio");
   const filtrar = Boolean(sitio && SITIOS.has(sitio));
   const statement = env.CRM_DB.prepare(
-    `SELECT id, creado, sitio, nombre, apellido, correo, telefono, empresa FROM leads${filtrar ? " WHERE sitio = ?" : ""} ORDER BY id DESC LIMIT 5000`,
+    `SELECT id, creado, sitio, nombre, apellido, correo, telefono, empresa, requerimiento FROM leads${filtrar ? " WHERE sitio = ?" : ""} ORDER BY id DESC LIMIT 5000`,
   );
   const { results } = await (filtrar ? statement.bind(sitio) : statement).all();
 
